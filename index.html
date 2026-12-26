@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="ha">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#087c48"><title>AminuPay v2 Demo</title>
+<style>
+:root{--g:#087c48;--g2:#0b9b5a;--p:#eaf7ef;--ink:#183629;--muted:#718278;--line:#e1ece5}
+*{box-sizing:border-box}body{margin:0;background:#f4f8f5;color:var(--ink);font:15px system-ui,-apple-system,Segoe UI,sans-serif}
+header{background:linear-gradient(135deg,var(--g),var(--g2));color:white;padding:19px 17px 23px;border-radius:0 0 24px 24px}
+.wrap{max-width:760px;margin:auto;padding:0 14px 100px}.top{display:flex;justify-content:space-between;align-items:center}.brand{font-size:23px;font-weight:850}.tag{font-size:12px;opacity:.9}
+.balance{margin-top:18px;padding:16px;border:1px solid #ffffff40;background:#ffffff1c;border-radius:17px}.balance small{opacity:.9}.amount{font-size:29px;font-weight:850;margin:5px 0 12px}
+button{cursor:pointer;font:inherit}.btn{border:0;border-radius:11px;padding:10px 13px;font-weight:750;background:white;color:var(--g)}.outline{background:transparent;color:white;border:1px solid #ffffff80}
+h2{font-size:18px;margin:22px 0 12px}.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}.tile,.card{background:white;border:1px solid var(--line);border-radius:15px;padding:15px}.tile{text-align:center;cursor:pointer}.tile span{font-size:25px}.tile b{display:block;font-size:13px;margin-top:7px}
+section{display:none}section.active{display:block}.muted{font-size:13px;color:var(--muted)}label{display:block;font-size:13px;font-weight:700;margin-top:10px}
+input,select{width:100%;padding:12px;border:1px solid #d4e3d9;border-radius:10px;margin:6px 0 4px;background:white;font:inherit}
+.primary{background:var(--g);color:white;border:0;border-radius:11px;padding:12px;width:100%;font-weight:800;margin-top:12px}
+.row{display:flex;justify-content:space-between;align-items:center;gap:10px}.pill{background:var(--p);color:var(--g);border-radius:30px;padding:5px 9px;font-size:11px;font-weight:800}
+.notice{background:#fff7e4;border:1px solid #efdfb5;color:#70551b;border-radius:12px;padding:12px;font-size:12px;margin-top:13px}
+nav{position:fixed;bottom:0;left:0;right:0;background:white;border-top:1px solid var(--line);display:flex;justify-content:center;z-index:5;padding:7px max(5px,calc((100% - 750px)/2))}
+nav button{flex:1;border:0;background:white;color:var(--muted);font-size:11px;padding:7px 2px}nav strong{display:block;font-size:19px}
+table{width:100%;border-collapse:collapse;font-size:13px}td,th{text-align:left;padding:10px 5px;border-bottom:1px solid var(--line)}th{color:var(--muted)}
+@media(min-width:600px){.grid{grid-template-columns:repeat(3,1fr)}}
+</style></head>
+<body>
+<header><div class="wrap" style="padding-bottom:0">
+<div class="top"><div><div class="brand">◈ AminuPay</div><div class="tag">Your Digital Payment Partner</div></div><span>🔔</span></div>
+<div class="balance"><small>Wallet balance · Demo</small><div class="amount">₦0.00</div><button class="btn" onclick="show('wallet')">＋ Fund wallet</button></div>
+</div></header>
+<main class="wrap">
+<section id="home" class="active"><h2>Our Services</h2>
+<div class="grid">
+<div class="tile" onclick="openService('Airtime')"><span>📱</span><b>Airtime</b></div>
+<div class="tile" onclick="openService('Data')"><span>📶</span><b>Data</b></div>
+<div class="tile" onclick="openService('Electricity')"><span>💡</span><b>Electricity</b></div>
+<div class="tile" onclick="openService('TV Subscription')"><span>📺</span><b>TV</b></div>
+<div class="tile" onclick="openService('Education PIN')"><span>🎓</span><b>Education</b></div>
+<div class="tile" onclick="show('referral')"><span>🎁</span><b>Referral</b></div>
+</div><div class="card" style="margin-top:13px"><div class="row"><b>Recent transactions</b><span class="pill">DEMO</span></div><p class="muted">Babu transaction tukuna.</p></div>
+<div class="notice">Demo ne kawai. Ba a haɗa biyan kuɗi ko VTU API na gaske ba.</div></section>
+<section id="wallet"><h2>Wallet</h2><div class="card"><b>Available balance: ₦0.00</b><label>Amount (₦)</label><input type="number" min="100" placeholder="Misali 1000"><label>Payment method</label><select><option>Bank Transfer</option><option>Debit Card</option></select><button class="primary" onclick="alert('Demo kawai: payment gateway bai haɗu ba.')">Continue</button></div><div class="notice">Za a kunna top-up bayan an haɗa payment gateway mai inganci. Kada a tura kuɗi zuwa asusun da ba a tabbatar ba.</div></section>
+<section id="history"><h2>Transaction History</h2><div class="card muted">Babu transactions tukuna.</div></section>
+<section id="account"><h2>Create account / Login</h2><div class="card"><label>Full name</label><input placeholder="Cikakken suna"><label>Phone number</label><input placeholder="Lambar waya"><label>Email</label><input type="email" placeholder="Email"><label>Password</label><input type="password" placeholder="Ƙirƙiri password"><label>Transaction PIN (lambobi 4)</label><input type="password" inputmode="numeric" maxlength="4" placeholder="••••"><button class="primary" onclick="alert('Samfurin rajista ne kawai; ba a adana bayanai ko ƙirƙirar account ba.')">Create account</button></div><div class="notice">Kada ka shigar da password ko PIN na bankinka. Wannan form ba ya adana bayanan sirri.</div></section>
+<section id="referral"><h2>Invite & Earn</h2><div class="card"><div style="font-size:28px">🎁</div><b>Gayyato abokai ka samu lada</b><p class="muted">Referral code da commission za su samu aiki bayan an gina backend.</p><span class="pill">Coming soon</span></div></section>
+<section id="service"><h2 id="serviceTitle">Service</h2><div class="card"><label>Network / Provider</label><select id="provider"><option>MTN</option><option>Airtel</option><option>Glo</option><option>9mobile</option><option>DStv</option><option>GOtv</option><option>Startimes</option></select><label>Phone number / Customer ID</label><input placeholder="Shigar da lamba"><label>Amount / Plan</label><input type="number" placeholder="Adadi ko farashi"><button class="primary" onclick="alert('Ba a haɗa VTU API ba tukuna. Ba za a cire kuɗi ba.')">Continue</button></div></section>
+<section id="admin"><h2>Admin Dashboard</h2><div class="card"><span class="pill">UI PREVIEW</span><div class="grid" style="margin-top:12px"><div><div class="muted">Customers</div><b>0</b></div><div><div class="muted">Transactions</div><b>0</b></div><div><div class="muted">Profit</div><b>₦0</b></div></div><h2>Price management</h2><table><tr><th>Service</th><th>Sample price</th></tr><tr><td>Airtime</td><td>Set by admin</td></tr><tr><td>Data</td><td>Set by admin</td></tr><tr><td>Electricity</td><td>Set by admin</td></tr><tr><td>TV</td><td>Set by admin</td></tr></table><p class="muted">Admin controls za su yi aiki ne bayan an gina backend da admin login mai tsaro.</p></div><div class="notice">Wannan ba admin panel na gaske ba ne. Kada a yi amfani da shi wajen sarrafa kuɗi ko bayanan customers.</div></section>
+</main>
+<nav><button onclick="show('home')"><strong>⌂</strong>Home</button><button onclick="show('wallet')"><strong>◉</strong>Wallet</button><button onclick="show('history')"><strong>↻</strong>History</button><button onclick="show('account')"><strong>♙</strong>Account</button><button onclick="show('admin')"><strong>⚙</strong>Admin</button></nav>
+<script>
+function show(id){document.querySelectorAll('main section').forEach(s=>s.classList.remove('active'));document.getElementById(id).classList.add('active');window.scrollTo(0,0)}
+function openService(name){document.getElementById('serviceTitle').textContent=name;show('service')}
+</script></body></html>
