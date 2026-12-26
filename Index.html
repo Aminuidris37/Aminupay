@@ -1,0 +1,82 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AminuPay - Digital Wallet</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Arial,sans-serif;background:#f2f5fa;color:#17243b}
+header{background:#063b8f;color:white;padding:22px}
+header h2{color:#ffcf35}
+.container{padding:20px;max-width:600px;margin:auto}
+.wallet{background:linear-gradient(135deg,#0755bd,#062b70);color:white;padding:25px;border-radius:18px;margin:15px 0}
+.wallet p{margin-bottom:12px}
+.balance{font-size:32px;font-weight:bold;margin:12px 0}
+button{border:0;padding:13px;border-radius:10px;background:#0755bd;color:white;font-weight:bold;cursor:pointer}
+.actions{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:20px 0}
+.action{background:white;padding:18px 5px;border-radius:12px;text-align:center;box-shadow:0 2px 8px #ddd}
+.action button{margin-top:10px;width:100%;font-size:12px}
+h3{margin:22px 0 12px}
+input{width:100%;padding:14px;border:1px solid #ccc;border-radius:9px;margin:8px 0}
+.service{background:white;padding:18px;border-radius:12px;margin:12px 0}
+footer{text-align:center;padding:25px;color:#777}
+</style>
+</head>
+<body>
+<header>
+<h2>AminuPay</h2>
+<p>Your money, your control.</p>
+</header>
+<div class="container">
+<div class="wallet">
+<p>Available Balance</p>
+<div class="balance" id="balance">₦0.00</div>
+<p>AminuPay Wallet</p>
+<button onclick="addMoney()">+ Add Money</button>
+</div>
+
+<h3>Quick Services</h3>
+<div class="actions">
+<div class="action">📱<p>Airtime</p>
+<button onclick="service('Airtime')">Open</button></div>
+<div class="action">🌐<p>Data</p>
+<button onclick="service('Data')">Open</button></div>
+<div class="action">⚡<p>Electricity</p>
+<button onclick="service('Electricity')">Open</button></div>
+<div class="action">📺<p>TV</p>
+<button onclick="service('TV Subscription')">Open</button></div>
+<div class="action">⚽<p>Betting</p>
+<button onclick="service('Betting')">Open</button></div>
+<div class="action">💳<p>Transfer</p>
+<button onclick="service('Transfer')">Open</button></div>
+</div>
+
+<div class="service">
+<h3>Recent Transactions</h3>
+<p id="history">No transactions yet.</p>
+</div>
+<footer>© 2026 AminuPay. All rights reserved.</footer>
+</div>
+<script>
+let balance=0;
+function update(){
+document.getElementById('balance').innerText=
+'₦'+balance.toLocaleString('en-NG',{minimumFractionDigits:2});
+}
+function addMoney(){
+let amount=Number(prompt('Enter demo amount in Naira'));
+if(amount>0 && amount<=1000000){
+balance+=amount;
+update();
+document.getElementById('history').innerText=
+'Demo deposit: ₦'+amount.toLocaleString();
+}else alert('Enter a valid amount');
+}
+function service(name){
+alert(name+' service is coming soon!');
+}
+</script>
+</body>
+</html>
