@@ -34,7 +34,7 @@ button{background:#0755bd;color:white;border:0;padding:14px;border-radius:9px;wi
 <input id="email" type="email" placeholder="Email Address">
 <input id="password" type="password" placeholder="Create Password">
 <input id="pin" type="password" maxlength="4" placeholder="Create 4-digit PIN">
-<button onclick="register()">Register</button>
+<button onclick="register()">register</button>
 <p class="link" onclick="showLogin()">Already have an account? Login</p>
 </section>
 
@@ -175,4 +175,47 @@ const supabaseClient = supabase.createClient(
   SUPABASE_URL,
   SUPABASE_KEY
 );
+</script>
+<script>
+async function register() {
+  const fullname = document.getElementById("fullname").value.trim();
+  const phone = document.getElementById("phone").value.trim();
+  const email = document.getElementById("email").value.trim();
+  const password = document.getElementById("password").value;
+  const pin = document.getElementById("pin").value;
+
+  if (!fullname || !phone || !email || !password || !pin) {
+    alert("Please fill all fields");
+    return;
+  }
+
+  if (!/^\d{4}$/.test(pin)) {
+    alert("PIN must be 4 digits");
+    return;
+  }
+
+  if (typeof supabaseClient === "undefined") {
+    alert("Database connection not ready");
+    return;
+  }
+
+  try {
+    const { data, error } = await supabaseClient.auth.signUp({
+      email: email,
+      password: password,
+      options: {
+        data: {
+          fullname: fullname,
+          phone: phone
+        }
+      }
+    });
+
+    if (error) throw error;
+
+    alert("Account created successfully! Check your email.");
+  } catch (error) {
+    alert(error.message);
+  }
+}
 </script>
