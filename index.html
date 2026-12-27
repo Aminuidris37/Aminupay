@@ -232,7 +232,47 @@ async function register() {
         alert("Please enter a valid amount");
         return;
     }
+async function addMoney() {
+  let amount = Number(prompt("Enter amount in Naira:"));
 
+  if (!amount || amount < 50) {
+    alert("Minimum amount is ₦50");
+    return;
+  }
+
+  const email = prompt("Enter your registered email:");
+
+  if (!email || !email.includes("@")) {
+    alert("Enter a valid email");
+    return;
+  }
+
+  try {
+    const response = await fetch(
+      "https://sjrwckuzspniaqxrcbgh.supabase.co/functions/v1/paystack-initialize",
+      {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json"
+        },
+        body: JSON.stringify({
+          email: email,
+          amount: amount
+        })
+      }
+    );
+
+    const result = await response.json();
+
+    if (result.status && result.data.authorization_url) {
+      window.location.href = result.data.authorization_url;
+    } else {
+      alert(result.message || result.error || "Payment failed");
+    }
+  } catch (error) {
+    alert("Connection error. Try again.");
+  }
+}
     alert(
         "You entered ₦" + amount.toLocaleString("en-NG") +
         "\nPayment gateway is not connected yet."
